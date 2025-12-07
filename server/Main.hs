@@ -8,10 +8,10 @@ import           Control.Exception              (AsyncException (ThreadKilled),
 import           Control.Monad                  (forever, void)
 import qualified Data.ByteString.Lazy.Char8     as BS
 import qualified Data.List.NonEmpty             as NE
+import qualified Deb
 import           Network.Socket
 import           Network.Socket.ByteString.Lazy
-import System.Timeout (timeout)
-import qualified Deb
+import           System.Timeout                 (timeout)
 
 serveOn :: ServiceName -> (Socket -> Chan BS.ByteString -> IO a) -> IO a
 serveOn port server = do

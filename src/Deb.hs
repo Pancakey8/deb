@@ -1,8 +1,9 @@
 module Deb (IncomingMessage (..), OutgoingMessage(..), LoginPrompt(..), LoginStatus(..), encodeW, decodeW) where
 
-import Data.Serialize (Serialize (..), encodeLazy, decodeLazy, putWord8, getWord8)
 import qualified Data.ByteString.Lazy.Char8 as BS
-import GHC.Generics (Generic)
+import           Data.Serialize             (Serialize (..), decodeLazy,
+                                             encodeLazy, getWord8, putWord8)
+import           GHC.Generics               (Generic)
 
 class Serialize a => DebProtocol a where
   encodeW :: a -> BS.ByteString
@@ -39,8 +40,8 @@ data LoginStatus = LoginOkay | LoginFail | LoginTimeout
   deriving (Show, Generic)
 
 instance Serialize LoginStatus where
-  put LoginOkay = putWord8 0
-  put LoginFail = putWord8 1
+  put LoginOkay    = putWord8 0
+  put LoginFail    = putWord8 1
   put LoginTimeout = putWord8 2
 
   get = getWord8 >>= \case
